@@ -42,7 +42,7 @@ function draw() {
 
 function keyPressed() {
   if (key === 's') {
-    saveGif('genuary2024_prompt7', 6);
+    saveGif('genuary2024_prompt7', 16);
   }
 }
 
