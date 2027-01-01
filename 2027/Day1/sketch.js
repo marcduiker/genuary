@@ -9,7 +9,7 @@ let maxFontSize;
 const fps = 15;
 let bgColor;
 let fonts = [];
-let words = ["love you", "be sad", "care about you", "be happy", "make love", "be angry"]
+let words = ["love you", "be happy", "make love", "be sad", "be angry", "care about you"]
 let wordObject;
 let windowW, windowH;
 let index = 0;
@@ -38,7 +38,7 @@ function init() {
 }
 
 function draw() {
-  background(bgColor);
+  background(0, 40);
   if (frameCount % 40 === 0) {
     index++;
     wordObj = new WordObject(words[index % words.length]);
