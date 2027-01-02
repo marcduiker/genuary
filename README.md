@@ -4,6 +4,12 @@ Repo for my contributions to [genuary.art](https://genuary.art/).
 
 *Please don't use these for NFT based art.* 🙏
 
+## 2027
+
+### Theme 1: No AI could do this
+
+![2027 Day 1](2027/Day1/2027-01-01-genuary-1.mp4)
+
 ## 2024
 
 ### Prompt 1: Particles

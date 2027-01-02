@@ -9,7 +9,7 @@ let maxFontSize;
 const fps = 15;
 let bgColor;
 let fonts = [];
-let words = ["love you", "be happy", "make love", "be sad", "be angry", "care about you"]
+let words = ["love you", "be happy", "make love", "be sad", "be angry"]
 let wordObject;
 let windowW, windowH;
 let index = 0;
@@ -29,10 +29,10 @@ async function setup() {
 }
 
 function init() {
-  windowW = windowWidth;
-  windowH = windowHeight;
+  windowW = 700;
+  windowH = 700;
   createCanvas(windowW, windowH);
-  maxFontSize = windowH * 0.25;
+  maxFontSize = windowH * 0.19;
   wordObj = new WordObject(words[0]);
   lifeSpan = fps * 40;
   bgColor = colors[0];
