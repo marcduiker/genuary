@@ -4,7 +4,7 @@
 /// Jan 2027
 
 let word;
-let colors = blackwhite;
+let colors = dreamhaze8;
 let maxFontSize;
 const fps = 15;
 let bgColor;
@@ -25,6 +25,7 @@ async function setup() {
   fonts.push(await loadFont('./assets/AmericanTypewriter.ttc'));
   frameRate(fps);
   init();
+  addWhiteToPalette(colors, 15);
 }
 
 function init() {
@@ -33,12 +34,12 @@ function init() {
   createCanvas(windowW, windowH);
   maxFontSize = windowH * 0.25;
   wordObj = new WordObject(words[0]);
-  lifeSpan = fps * 30;
+  lifeSpan = fps * 40;
   bgColor = colors[0];
 }
 
 function draw() {
-  background(0, 40);
+  background(applyAlphaToColor(bgColor, 40));
   if (frameCount % 40 === 0) {
     index++;
     wordObj = new WordObject(words[index % words.length]);
@@ -51,7 +52,7 @@ function draw() {
 function keyPressed() {
   if (key === 's') {
     let timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    saveGif(`${timestamp}-genuary-1`, 20);
+    saveGif(`${timestamp}-genuary-1`, 15);
   }
 }
 
@@ -81,7 +82,7 @@ class WordObject {
   }
 
   draw() {
-    fill(colors[1]);
+    fill(255);
     noStroke();
     
     textAlign(CENTER, CENTER);
@@ -92,9 +93,10 @@ class WordObject {
     
     this.letters.forEach(letterObj => {
       letterObj.forEach(letterPoint => {
-        let size = map(this.t, 0, lifeSpan, 2, 10) * random(0.5, 1.5);
+        let size = map(this.t, 0, lifeSpan, 5, 0.5) * random(0.5, 1.5);
         strokeWeight(size);
-        stroke(applyAlphaToColor(colors[1], map(this.t, 0, lifeSpan, 255, 0) * random(0.5, 1.5)));
+        let pointColor = random(colors);
+        stroke(applyAlphaToColor(pointColor, map(this.t, 0, lifeSpan, 255, 0) * random(0.5, 1.5)));
         point(letterPoint.x, letterPoint.y);
       });
     });

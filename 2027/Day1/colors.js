@@ -14,3 +14,10 @@ const dreamhaze8 = [
   "#eac4ae",
   "#f4dfbe"
 ];
+
+// Add 50 whites to the dreamhaze8 palette
+function addWhiteToPalette(palette, count) {
+  for (let i = 0; i < count; i++) {
+    palette.push("#ffffff");
+  }
+}
